@@ -44,7 +44,7 @@ test('unknown tools and non-string inputs never throw', () => {
 });
 
 knownBug('summary truncation does not cut an emoji in half', () => {
-  // truncate() slices UTF-16 code units (lib/tool-comment.ts:48); a surrogate pair at the cut leaves
+  // truncate() slices UTF-16 code units (lib/tool-comment.ts:49); a surrogate pair at the cut leaves
   // a lone surrogate that the browser renders as a replacement character.
   const [event] = toolToDocEvents('b', 'Bash', { command: `${'a'.repeat(59)}😀 tail` });
   const summary = event.type === 'comment_tool' ? event.summary : '';

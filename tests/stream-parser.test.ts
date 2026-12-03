@@ -73,7 +73,7 @@ knownBug('a JSON null line is ignored like other malformed lines', () => {
 });
 
 knownBug('a null entry inside tool_result content does not throw', () => {
-  // raw.map((x) => x.text) dereferences null (lib/stream-parser.ts:79).
+  // raw.map((x) => x.text) dereferences null (lib/stream-parser.ts:82).
   const chunks = parseStreamLine(line({
     type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'a', content: [null, { text: 'ok' }] }] },
   }));
